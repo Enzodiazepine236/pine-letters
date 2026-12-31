@@ -212,7 +212,10 @@ article .title h1,article .title h1:lang(en){font-size:clamp(1.29rem,2.6vw,1.95r
 .chapters [rel=next]{grid-column:2;text-align:right}
 @media print{.chapters{display:none}}
 
-html.stories{--paper:#faf8fc;--ink:#423252;--muted:#675978;--line:#dcd2e4;--red:#79508a;background:linear-gradient(160deg,#f1ebf6 0%,#fcfaf9 78%);background-attachment:fixed}
+html.stories{--paper:#faf8fc;--ink:#423252;--muted:#675978;--line:#dcd2e4;--red:#79508a;background:#f3eef8}
+@media screen and (min-width:821px) and (hover:hover) and (pointer:fine){
+  html.stories{background-image:linear-gradient(160deg,#f1ebf6 0%,#fcfaf9 78%);background-attachment:fixed}
+}
 .stories .mark i,.stories .title h1:lang(en){color:var(--ink)}
 .stories .title #series,#list .stories-shelf h3{color:#634980}
 .stories .meta em{background:#a790b7}
