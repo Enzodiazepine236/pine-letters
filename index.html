@@ -225,6 +225,9 @@ html.stories{--paper:#faf8fc;--ink:#423252;--muted:#675978;--line:#dcd2e4;--red:
 .stories .diary{padding-inline:clamp(.65rem,3vw,2rem)}
 .stories .diary:has(+.diary){margin-bottom:.55em}
 .stories .diary i{font-style:italic;color:#58426e}
+.stories .diary-date{break-after:avoid;page-break-after:avoid}
+.stories .diary-date i{display:inline-block;color:#493557;font-weight:600;line-height:1.42;padding-bottom:.13em;border-bottom:1px solid #c6b5d6}
+.stories .diary + .diary-date{margin-top:calc(3.25rem + 2.7 * var(--size,0px))}
 .stories button:hover:not(:disabled){background:#e9e0f1}
 .stories .solid,.stories .global button[aria-pressed=true],.stories #library .editline>button{background:#604678;color:#fff}
 .stories .solid:hover:not(:disabled),.stories .global button[aria-pressed=true]:hover{background:#4c345f}
@@ -692,7 +695,12 @@ function render(){
     const row=el('div','','para'),p=el('p',para);if(bureau&&/^(梦境元素|Dream elements)/.test(para))row.classList.add('element');
     if(stories && para.startsWith('*') && para.endsWith('*') && para.length>2){
       row.classList.add('diary');
-      p.replaceChildren(el('i',para.slice(1,-1)));
+      const line=para.slice(1,-1);
+      // Fiona’s 2019 planner is separate from her 2014–17 diary.
+      if(current.id==='fionas-room' && /^(?:201[4-7]年\d{1,2}月\d{1,2}日。|[A-Z][a-z]+ \d{1,2}, 201[4-7])$/.test(line)){
+        row.classList.add('diary-date');
+      }
+      p.replaceChildren(el('i',line));
     }
     p.lang=bodyLang;row.append(p);part.append(row);
   }
