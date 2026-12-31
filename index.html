@@ -150,19 +150,45 @@ html:lang(en) .mark i{font-size:1.24rem}
 @media screen{
 html.bureau{--paper:#111935;--ink:#f6f2ff;--line:#ffffff30;--red:#ffc6dc;--muted:#c8cce8;color-scheme:dark;background:radial-gradient(ellipse at 16% 0%,#48336088,transparent 55%),radial-gradient(ellipse at 90% 25%,#294a8880,transparent 52%),#0c132b;background-attachment:fixed}
 .bureau .prose,.bureau .prose p:lang(en),.bureau .title h1:lang(en){color:#eeeefa}
-.bureau #series{color:var(--red);font:italic 1.23rem/1.4 var(--reading);letter-spacing:.01em}
 .bureau .title{margin-top:clamp(25px,4vw,64px)}
-.bureau .title h1{text-shadow:0 0 36px #a4acff66}
 .bureau .solid,.bureau .global button[aria-pressed=true],.bureau button:hover:not(:disabled){background:#525382;color:white}
 .bureau input,.bureau select,.bureau textarea,.bureau .tools button{background:#222b51;color:white}
 .bureau input::placeholder{color:var(--muted)}
 .bureau .toast{color:#141734}
-.bureau .prose .element p,.bureau .prose .precautions p{color:var(--red)}
-.bureau .element{font-style:italic}
-.bureau .precautions{margin-top:2.4em;border-top:1px solid var(--line);padding-top:1.5em}
 .bureau #photos>img{box-shadow:0 14px 55px #05051b66}
 }
 @media print{#photos div{display:none}#photos{max-width:50%}}
+
+:root{
+ --machine:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",monospace;
+ --gothic:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif
+}
+.title #series{font-size:clamp(1.65rem,4vw,2.9rem);line-height:1.27;font-weight:600;max-width:960px;text-wrap:balance;letter-spacing:.06em}
+.title #series:lang(en){font-family:var(--display);letter-spacing:0;font-weight:500}
+article .title h1,article .title h1:lang(en){font-size:clamp(1.29rem,2.6vw,1.95rem);line-height:1.4}
+#list h3{font-size:1.38rem;font-weight:600;line-height:1.35;text-wrap:balance}
+#list h3 small{margin-top:5px}
+#list .entry{padding:12px 6px 12px 20px;gap:4px}
+#list .entry strong{font-size:1.08rem}
+#list .factory h3,.bureau .title #series,.bureau .title #series:lang(en){
+ font-family:var(--machine);font-style:normal;font-weight:700;letter-spacing:.08em;text-transform:uppercase
+}
+#list .factory h3:lang(en){font-size:1.25rem;letter-spacing:.025em}
+#list .factory .entry strong,.bureau article .title h1,.bureau article .title h1:lang(en){font-family:var(--gothic);font-weight:500;letter-spacing:.02em}
+.bureau .title #series:lang(en){letter-spacing:.025em;font-size:clamp(1.42rem,4vw,2.75rem);max-width:22em}
+.bureau .meta,.bureau .meta span{font-family:var(--machine);letter-spacing:.055em;text-transform:uppercase}
+.bureau .prose,.bureau .prose p:lang(en){font-family:var(--gothic)}
+.bureau .prose .element p,.bureau .prose .element p:lang(en){font-family:var(--machine);font-style:normal;font-size:calc(1rem + var(--size));letter-spacing:.04em}
+.manual{border-top:1px solid var(--line);margin-top:3.2rem;padding-top:1.5rem}
+.manual h2{display:flex;align-items:baseline;gap:1em;margin:0 0 1.6rem;font:700 clamp(1.12rem,2.2vw,1.36rem)/1.45 var(--machine);letter-spacing:.08em;text-transform:uppercase;break-after:avoid}
+.manual h2 span{font-size:.8em;color:var(--red);letter-spacing:.06em}
+@media screen{
+ .bureau .prose p,.bureau .prose p:lang(en){font-size:calc(clamp(1.02rem,1.5vw,1.15rem) + var(--size));line-height:1.95;letter-spacing:.025em}
+ .bureau .prose p:lang(en){line-height:1.78;letter-spacing:.008em}
+ .bureau .prose .element p{color:#a9d8ff}
+ .bureau .title #series{color:#e3efff}
+ .bureau .meta span{color:#a9d8ff}
+}
 </style></head>
 <body>
 <header><div class="mark"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNpcmNsZSBjeD0iMzQiIGN5PSIxNCIgcj0iOSIgZmlsbD0iI2NhNTczOSIvPjxwYXRoIGZpbGw9IiMxNzNlM2IiIGQ9Ik0xNiAzTDcgMjBsNS0yTDMgMzJsNy0zLTkgMTJoMTR2Nmgzdi02aDEzTDIxIDI5bDcgMy04LTE0IDUgMnpNMzQgMjJsLTUgOSAzLTEtNCA1IDYgNmgxMmwtNy04IDQgMXoiLz48L3N2Zz4K" alt=""><b>松间来信</b><i>Pine Letters</i></div>
@@ -566,10 +592,27 @@ function render(){
   $('.land img').alt=en?'An airplane over the bay, with pines and misty mountains.':'客机飞过海湾，薄雾笼罩远山和松林';
   for(const lang of ['zh','en']){for(const prefix of ['#','#top']){const b=$(prefix+lang);b.setAttribute('aria-pressed',String(lang===language));b.onclick=()=>{language=lang;try{localStorage.setItem('pine-letters.language',lang)}catch{}render()}}}
   const prose=$('.prose');prose.className='prose '+bodyLang;prose.replaceChildren();
+  let part=prose;
+  const divisions=[
+    [/^(制造者的第一层|The manufacturer’s first traceable)/,'第一层梦境','First Dream Layer'],
+    [/^(制造者的第二层|The manufacturer’s second layer)/,'第二层梦境','Second Dream Layer'],
+    [/^(截至目前|To date,)/,'梦境统计','Dream Statistics'],
+    [/^(梦境处理器使用注意事项|Precautions for)/,'梦境处理器使用注意事项','Precautions for the Use of the Dream Processor']
+  ];
   for(const para of current[bodyLang].trim().split(/\n\s*\n/)){
+    if(current.id==='dream-processor'){
+      const index=divisions.findIndex(([pattern])=>pattern.test(para));
+      if(index>=0){
+        part=el('section','','manual');
+        const label=el('h2');label.id='manual-'+index;
+        label.append(el('span','0'+(index+1)+' /'),divisions[index][bodyLang==='en'?2:1]);
+        part.setAttribute('aria-labelledby',label.id);
+        part.append(label);prose.append(part);
+        if(index===3)continue;
+      }
+    }
     const row=el('div','','para'),p=el('p',para);if(bureau&&/^(梦境元素|Dream elements)/.test(para))row.classList.add('element');
-    if(bureau&&/^(梦境处理器使用注意事项|Precautions for)/.test(para))row.classList.add('precautions');
-    p.lang=bodyLang;row.append(p);prose.append(row);
+    p.lang=bodyLang;row.append(p);part.append(row);
   }
   const end=el('div',bureau?'✧':'❦','end');end.setAttribute('aria-hidden','true');prose.append(end);
   if(!file){let url=new URL(location.href);url.search=new URLSearchParams({post:current.id,lang:language}).toString();url.hash='';history.replaceState(null,'',url)}
@@ -589,7 +632,7 @@ const lib=$('#library'),search=$('#library input');
 function list(){
  const en=language==='en',root=$('#list'),q=search.value.toLowerCase().trim();root.replaceChildren();
  for(const [key,names] of Object.entries(shelves)){
- const group=el('section'),h=el('h3',names[+en]);h.append(el('small',names[2+Number(en)]));group.append(h);
+ const group=el('section','',key==='bureau'?'factory':''),h=el('h3',names[+en]);h.append(el('small',names[2+Number(en)]));group.append(h);
  const items=entries.filter(row=>row.collection===key);if(key==='serial')items.sort((a,b)=>a.date.localeCompare(b.date));
  for(const item of items){
   if(![...names,item.title,item.english,item.genre,genres[item.genre],item.zh,item.en].join(' ').toLowerCase().includes(q))continue;
